@@ -46,10 +46,9 @@
     <p>Haz clic en cualquier botón para reproducir</p>
 
     <div class="contenedor">
-        <!-- BOTONES DE SONIDO: Cambia el nombre del archivo .mp3 por el tuyo -->
-        <button onclick="reproducir('sonido1.mp3')">▶ Sonido 1</button>
-        <button onclick="reproducir('sonido2.mp3')">▶ Sonido 2</button>
-        <button onclick="reproducir('sonido3.mp3')">▶ Sonido 3</button>
+        <button onclick="reproducir('aplausos.mp3')">▶ Aplausos</button>
+        <button onclick="reproducir('comercial.mp3')">▶ Comercial</button>
+        <button onclick="reproducir('triciclo.mp3')">▶ Triciclo</button>
     </div>
 
     <button class="btn-stop" onclick="detenerTodo()">⏹ Detener Sonido</button>
@@ -58,12 +57,10 @@
         let audioActual = null;
 
         function reproducir(archivo) {
-            // Detiene el sonido anterior si ya hay uno sonando
             if (audioActual) {
                 audioActual.pause();
                 audioActual.currentTime = 0;
             }
-            // Carga y reproduce el nuevo archivo
             audioActual = new Audio(archivo);
             audioActual.play();
         }
