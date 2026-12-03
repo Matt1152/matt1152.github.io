@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel de Sonidos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        button {
+            background-color: #1db954;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .btn-stop {
+            background-color: #e63946;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔊 Mis Sonidos</h1>
+    <p>Haz clic en cualquier botón para reproducir</p>
+
+    <div class="contenedor">
+        <!-- BOTONES DE SONIDO: Cambia el nombre del archivo .mp3 por el tuyo -->
+        <button onclick="reproducir('sonido1.mp3')">▶ Sonido 1</button>
+        <button onclick="reproducir('sonido2.mp3')">▶ Sonido 2</button>
+        <button onclick="reproducir('sonido3.mp3')">▶ Sonido 3</button>
+    </div>
+
+    <button class="btn-stop" onclick="detenerTodo()">⏹ Detener Sonido</button>
+
+    <script>
+        let audioActual = null;
+
+        function reproducir(archivo) {
+            // Detiene el sonido anterior si ya hay uno sonando
+            if (audioActual) {
+                audioActual.pause();
+                audioActual.currentTime = 0;
+            }
+            // Carga y reproduce el nuevo archivo
+            audioActual = new Audio(archivo);
+            audioActual.play();
+        }
+
+        function detenerTodo() {
+            if (audioActual) {
+                audioActual.pause();
+                audioActual.currentTime = 0;
+            }
+        }
+    </script>
+
+</body>
+</html>
